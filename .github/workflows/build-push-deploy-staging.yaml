@@ -24,10 +24,15 @@ on:
         required: false
         type: string
         default: ""
+      RUNS_ON:
+        description: "Labels the runner has to carry, as a JSON list (e.g. [\"self-hosted\", \"large\"])"
+        required: false
+        type: string
+        default: '["self-hosted"]'
 
 jobs:
   build-push-deploy:
-    runs-on: self-hosted
+    runs-on: ${{ fromJSON(inputs.RUNS_ON) }}
 
     steps:
       - name: Checkout repository
